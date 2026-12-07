@@ -455,6 +455,8 @@
   }
   $("#friendSearch").addEventListener("input", renderFriends);
   $("#sidebarSeeAll").addEventListener("click", () => showView("friends"));
+  const sidebarJoinVoice = $("#sidebarJoinVoice");
+  if (sidebarJoinVoice) sidebarJoinVoice.addEventListener("click", () => showView("voice"));
   $("#sidebarFriendList").addEventListener("click", e => {
     const button = e.target.closest("[data-sidebar-friend]");
     if (!button) return;
