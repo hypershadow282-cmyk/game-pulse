@@ -605,3 +605,26 @@ body.sidebar-is-collapsed main{margin-right:100px}
  body.sidebar-is-collapsed .topbar{padding-right:16px}
  body.sidebar-is-collapsed main{margin:0}
 }
+
+
+/* Remove the obsolete left-side navigation layout */
+@media(min-width:761px){
+  .topbar{
+    position:sticky;inset:auto;width:auto;height:auto;
+    flex-direction:row;align-items:center;gap:20px;
+    padding:12px 292px 12px 24px;
+    border-right:0;border-bottom:1px solid var(--border);
+  }
+  .brand{min-width:160px;padding:0;border-bottom:0}
+  .top-actions{margin-left:0;display:flex;flex-direction:row;align-items:center;gap:8px}
+  main{max-width:none;margin:0 292px 0 24px;padding:28px 22px 60px}
+  .site-footer{margin-left:0}
+}
+@media(max-width:760px){
+  .topbar{position:relative;inset:auto;width:100%;height:auto;flex-direction:row;align-items:center;gap:12px;padding:14px 16px}
+  .brand{min-width:0;padding:0;border-bottom:0}
+  .top-actions{margin-left:auto;flex-direction:row;align-items:center}
+  .top-actions .btn{width:auto}
+  main{margin:0;padding:22px 16px 48px}
+  .site-footer{margin-left:0}
+}
