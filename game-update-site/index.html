@@ -13,19 +13,21 @@
 
   <header class="topbar">
     <div class="brand">
-      <span class="logo">🎮</span>
+      <span class="logo">◈</span>
       <div>
-        <strong>Game Pulse</strong>
-        <span class="tagline">MC · Roblox · Fortnite</span>
+        <strong>GAMING PULSE</strong>
+        <span class="tagline">YOUR GAMING COMMAND CENTER</span>
       </div>
     </div>
     <nav class="nav">
-      <button class="nav-btn active" data-view="home">Updates</button>
+      <button class="nav-btn active" data-view="home"><span>⌂</span> Overview</button>
+      <button class="nav-btn" data-view="home"><span>◈</span> Game Updates</button>
+      <button class="nav-btn" data-view="voice"><span>◉</span> Voice Rooms <small>FREE</small></button>
       <button class="nav-btn" data-view="leaks">
         Leaks <span class="lock" id="navLock">🔒</span>
       </button>
-      <button class="nav-btn" data-view="pricing">Pricing</button>
-      <button class="nav-btn" data-view="settings">Settings</button>
+      <button class="nav-btn" data-view="pricing"><span>✦</span> Premium</button>
+      <button class="nav-btn" data-view="settings"><span>⚙</span> Settings</button>
     </nav>
     <div class="top-actions">
       <span id="proBadge" class="pro-badge hidden">PRO</span>
@@ -38,11 +40,24 @@
     <!-- HOME / OFFICIAL -->
     <section id="view-home" class="view active">
       <div class="hero">
-        <h1>Official game updates</h1>
-        <p>Live feed from Minecraft, Roblox, and Fortnite. Free forever.</p>
+        <span class="eyebrow">YOUR GAMING COMMAND CENTER</span>
+        <h1>Welcome back, Player.</h1>
+        <p>Your games. Your updates. All in one place.</p>
         <p class="meta">Last checked: <strong id="lastChecked">—</strong></p>
       </div>
 
+      <div class="dashboard-stats">
+        <article class="stat-card"><span class="stat-icon">🎮</span><div><strong>3</strong><small>Games tracked</small></div></article>
+        <article class="stat-card"><span class="stat-icon">⚡</span><div><strong>Live</strong><small>Update feed</small></div></article>
+        <article class="stat-card"><span class="stat-icon">🎙️</span><div><strong>Free</strong><small>Voice chat plan</small></div></article>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">YOUR LIBRARY</span><h2>Explore your games</h2></div></div>
+      <div class="game-tiles">
+        <button class="game-tile minecraft-tile" data-filter="minecraft"><span>⛏️</span><strong>Minecraft</strong><small>Updates & news</small></button>
+        <button class="game-tile roblox-tile" data-filter="roblox"><span>🧱</span><strong>Roblox</strong><small>Updates & news</small></button>
+        <button class="game-tile fortnite-tile" data-filter="fortnite"><span>⚡</span><strong>Fortnite</strong><small>Updates & news</small></button>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">LATEST FROM THE GAMES YOU FOLLOW</span><h2>Latest updates</h2></div></div>
       <div class="filters">
         <button class="chip active" data-filter="all">All</button>
         <button class="chip" data-filter="minecraft">Minecraft</button>
@@ -55,6 +70,12 @@
         <div class="skeleton"></div>
         <div class="skeleton"></div>
       </div>
+    </section>
+
+    <!-- FREE VOICE CHAT -->
+    <section id="view-voice" class="view">
+      <div class="voice-hero"><span class="eyebrow">COMMUNITY • FREE FOR EVERYONE</span><h1>Hang out in voice.</h1><p>Voice chat will be free for every Gaming Pulse member. Premium is not required.</p></div>
+      <div class="voice-room-card"><div class="voice-room-icon">🎙️</div><div><h2>Gaming Pulse Voice Rooms</h2><p>Public and friends-only rooms are being prepared. Real voice connections still need to be connected before people can join.</p><span class="free-pill">FREE — NO PREMIUM REQUIRED</span></div><button class="btn secondary" disabled>Rooms coming soon</button></div>
     </section>
 
     <!-- LEAKS (paid) -->
