@@ -246,7 +246,7 @@
     });
   }
 
-  $(".chip").forEach((chip) => {
+  $$(".chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       $$(".chip").forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
@@ -470,8 +470,8 @@
     $("#friendChatPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
   });
 
-  $(".friend-filter").forEach(b => b.addEventListener("click", () => {
-    $(".friend-filter").forEach(x => x.classList.toggle("active", x === b));
+  $$(".friend-filter").forEach(b => b.addEventListener("click", () => {
+    $$(".friend-filter").forEach(x => x.classList.toggle("active", x === b));
     friendFilter = b.dataset.friendFilter; renderFriends();
   }));
   $("#addFriendForm").addEventListener("submit", e => {
@@ -482,7 +482,7 @@
     if (friends.some(f => f.name.toLowerCase() === name.toLowerCase())) { alert("That friend is already on your list."); return; }
     friends.unshift({id:"local-"+Date.now(),name,online:false,activity:"Added locally",messages:[]});
     saveFriends(); input.value = ""; friendFilter = "all";
-    $(".friend-filter").forEach(x => x.classList.toggle("active", x.dataset.friendFilter === "all"));
+    $$(".friend-filter").forEach(x => x.classList.toggle("active", x.dataset.friendFilter === "all"));
     renderFriends();
   });
   $("#friendList").addEventListener("click", e => {
