@@ -336,6 +336,91 @@
     renderPremium();
   });
 
+
+  // Friends: browser-local demo until accounts and a realtime backend are connected.
+  const FRIENDS_KEY = "gamepulse_friends_v1";
+  let friends = [];
+  let friendFilter = "all";
+  let activeFriendId = null;
+  try {
+    friends = JSON.parse(localStorage.getItem(FRIENDS_KEY) || "null") || [
+      {id:"demo-alex",name:"AlexPlays",online:true,activity:"Playing Minecraft",messages:[]},
+      {id:"demo-sam",name:"SamBuilds",online:true,activity:"Playing Roblox",messages:[]},
+      {id:"demo-jordan",name:"JordanGG",online:false,activity:"Last seen recently",messages:[]}
+    ];
+  } catch (_) { friends = []; }
+  const saveFriends = () => localStorage.setItem(FRIENDS_KEY, JSON.stringify(friends));
+  const friendEscape = (s) => escapeHtml(String(s));
+  function renderFriends() {
+    const list = $("#friendList");
+    if (!list) return;
+    const q = ($("#friendSearch").value || "").trim().toLowerCase();
+    const online = friends.filter(f => f.online).length;
+    $("#onlineCount").textContent = online;
+    $("#friendNavCount").textContent = friends.length;
+    $("#requestCount").textContent = "0";
+    let shown = friends.filter(f => f.name.toLowerCase().includes(q));
+    if (friendFilter === "online") shown = shown.filter(f => f.online);
+    if (friendFilter === "requests") shown = [];
+    if (!shown.length) {
+      list.innerHTML = '<div class="friend-empty">' + (friendFilter === "requests" ? "No friend requests right now." : "No friends found. Add someone by username!") + '</div>';
+      return;
+    }
+    list.innerHTML = shown.map(f => '<article class="friend-card '+(f.online?'online':'')+'"><div class="friend-avatar">'+friendEscape(f.name.slice(0,1).toUpperCase())+'</div><div class="friend-info"><strong>'+friendEscape(f.name)+'</strong><small>'+(f.online?'● Online · ':'○ Offline · ')+friendEscape(f.activity)+'</small></div><div class="friend-actions"><button data-chat-friend="'+friendEscape(f.id)+'">Message</button><button data-remove-friend="'+friendEscape(f.id)+'" title="Remove friend">Remove</button></div></article>').join("");
+  }
+  $("#friendSearch").addEventListener("input", renderFriends);
+  $(".friend-filter").forEach(b => b.addEventListener("click", () => {
+    $(".friend-filter").forEach(x => x.classList.toggle("active", x === b));
+    friendFilter = b.dataset.friendFilter; renderFriends();
+  }));
+  $("#addFriendForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const input = $("#newFriendName");
+    const name = input.value.trim().replace(/^@/,"");
+    if (!name) return;
+    if (friends.some(f => f.name.toLowerCase() === name.toLowerCase())) { alert("That friend is already on your list."); return; }
+    friends.unshift({id:"local-"+Date.now(),name,online:false,activity:"Added locally",messages:[]});
+    saveFriends(); input.value = ""; friendFilter = "all";
+    $(".friend-filter").forEach(x => x.classList.toggle("active", x.dataset.friendFilter === "all"));
+    renderFriends();
+  });
+  $("#friendList").addEventListener("click", e => {
+    const chat = e.target.closest("[data-chat-friend]");
+    const remove = e.target.closest("[data-remove-friend]");
+    if (remove) {
+      friends = friends.filter(f => f.id !== remove.dataset.removeFriend);
+      if (activeFriendId === remove.dataset.removeFriend) { activeFriendId = null; $("#friendChatPanel").classList.add("hidden"); }
+      saveFriends(); renderFriends(); return;
+    }
+    if (chat) {
+      activeFriendId = chat.dataset.chatFriend;
+      const friend = friends.find(f => f.id === activeFriendId);
+      if (!friend) return;
+      $("#chatFriendName").textContent = friend.name;
+      $("#friendChatPanel").classList.remove("hidden");
+      renderFriendMessages();
+      $("#friendChatPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+    }
+  });
+  function renderFriendMessages() {
+    const friend = friends.find(f => f.id === activeFriendId);
+    if (!friend) return;
+    const box = $("#friendMessages");
+    box.innerHTML = (friend.messages || []).length ? friend.messages.map(m => '<div class="friend-message">'+friendEscape(m)+'</div>').join("") : '<p class="friend-chat-empty">Your private conversation starts here. Messages in this preview stay in this browser.</p>';
+    box.scrollTop = box.scrollHeight;
+  }
+  $("#closeFriendChat").addEventListener("click", () => $("#friendChatPanel").classList.add("hidden"));
+  $("#friendMessageForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const input = $("#friendMessageInput"), message = input.value.trim();
+    const friend = friends.find(f => f.id === activeFriendId);
+    if (!friend || !message) return;
+    friend.messages = friend.messages || [];
+    friend.messages.push(message); saveFriends(); input.value = ""; renderFriendMessages();
+  });
+  saveFriends();
+  renderFriends();
+
   // Init
   bindSettings();
   renderPremium();
