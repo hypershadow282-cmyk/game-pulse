@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Game Pulse — Minecraft, Roblox & Fortnite Updates</title>
-  <meta name="description" content="Free official updates for Minecraft, Roblox, and Fortnite. Unlock leaks for $2.99." />
+  <meta name="description" content="Free official updates for Minecraft, Roblox, and Fortnite. Explore free game updates and optional premium features." />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
 </head>
@@ -24,6 +24,7 @@
       <button class="nav-btn" data-view="leaks">
         Leaks <span class="lock" id="navLock">🔒</span>
       </button>
+      <button class="nav-btn" data-view="pricing">Pricing</button>
       <button class="nav-btn" data-view="settings">Settings</button>
     </nav>
     <div class="top-actions">
@@ -66,20 +67,20 @@
         <ul>
           <li>Datamine &amp; rumor roundups</li>
           <li>Priority leak notifications</li>
-          <li>One-time unlock — no subscription</li>
+          <li>Choose Leaks by itself or get every premium feature with Premium.</li>
         </ul>
         <div class="price-row">
-          <span class="price">$2.99</span>
-          <span class="once">one-time</span>
+          <span class="price">$1.99</span>
+          <span class="once">/ month</span>
         </div>
-        <button id="buyBtn" class="btn buy">Unlock for $2.99</button>
+        <button id="buyBtn" class="btn buy">Get Leaks — $1.99/month</button>
         <p class="or">or enter license key</p>
         <div class="key-row">
           <input id="licenseKey" type="text" placeholder="XXXX-XXXX-XXXX" maxlength="24" />
           <button id="unlockBtn" class="btn secondary">Unlock</button>
         </div>
         <p id="keyError" class="error hidden"></p>
-        <p class="hint">After payment you’ll get a key by email. Demo key: <code>LEAK-PRO-2026</code></p>
+        <p class="hint">Checkout is not connected yet. No payment will be taken.</p>
       </div>
 
       <div id="leaksContent" class="hidden">
@@ -91,7 +92,43 @@
       </div>
     </section>
 
-    <!-- SETTINGS -->
+
+    <!-- PRICING -->
+    <section id="view-pricing" class="view">
+      <div class="hero">
+        <h1>Choose your Gaming Pulse plan</h1>
+        <p>Use the free site, unlock features one at a time, or get everything with Premium.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="plan-card">
+          <p class="plan-label">Pick what you need</p><h2>Individual features</h2>
+          <p class="plan-price">From $0.99<span>/month</span></p>
+          <ul class="plan-list">
+            <li>Game Deal Alerts — <strong>$1.99/mo</strong></li>
+            <li>AI Gaming Assistant Pro — <strong>$2.99/mo</strong></li>
+            <li>Game Release Calendar — <strong>$1.49/mo</strong></li>
+            <li>Personal Gaming Dashboard — <strong>$1.99/mo</strong></li>
+            <li>Gaming Statistics Pro — <strong>$1.49/mo</strong></li>
+            <li>Custom Notification Center — <strong>$0.99/mo</strong></li>
+            <li>VIP Profiles — <strong>$0.99/mo</strong></li>
+            <li>VIP Community — <strong>$1.99/mo</strong></li>
+            <li>Exclusive Gaming Guides — <strong>$1.49/mo</strong></li>
+            <li>Early Access Updates — <strong>$1.49/mo</strong></li>
+            <li>Leaks &amp; Rumors — <strong>$1.99/mo</strong></li>
+          </ul>
+          <p class="plan-note">Subscribe only to the features you want.</p>
+        </article>
+        <article class="plan-card featured-plan">
+          <span class="plan-tag">BEST VALUE</span>
+          <p class="plan-label">Everything included</p><h2>Gaming Pulse Premium</h2>
+          <p class="plan-price">$4.99<span>/month</span></p>
+          <ul class="plan-list"><li>Every individual premium feature</li><li>All future premium features while subscribed</li><li>One subscription instead of multiple</li><li>Free official game updates stay free</li></ul>
+          <p class="plan-note">No extra feature purchases needed while Premium is active.</p>
+        </article>
+      </div>
+      <p class="checkout-notice">Pricing is displayed now, but online checkout and account-based entitlements are not connected yet. You cannot purchase from this page yet.</p>
+    </section>
+\n    <!-- SETTINGS -->
     <section id="view-settings" class="view">
       <div class="settings-card">
         <h2>Watch games</h2>
@@ -108,7 +145,7 @@
         </select>
 
         <h2>Premium</h2>
-        <p id="premiumText">Leaks locked — $2.99 one-time</p>
+        <p id="premiumText">Leaks: $1.99/month · All-access Premium: $4.99/month</p>
         <button id="resetPremium" class="btn danger hidden">Reset premium (dev)</button>
 
         <h2>Desktop app</h2>
@@ -118,7 +155,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>Game Pulse · Official updates free · Leaks $2.99</span>
+    <span>Game Pulse · Official updates free · Premium features available separately or all together</span>
   </footer>
 
   <script src="js/app.js"></script>
