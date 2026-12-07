@@ -1,5 +1,5 @@
 (() => {
-  const VALID_KEYS = new Set(["LEAK-PRO-2026", "GUN-PREMIUM-99", "MCRBFN-UNLOCK"]);
+  const VALID_KEYS = new Set([]);
   const STORAGE_KEY = "gamepulse_v1";
   const API = {
     all: "/api/all",
@@ -87,7 +87,7 @@
     $("#leaksContent").classList.toggle("hidden", !on);
     $("#premiumText").textContent = on
       ? "Leaks unlocked — thank you!"
-      : "Leaks locked — $2.99 one-time";
+      : "Leaks access is not available yet — see Pricing";
     $("#resetPremium").classList.toggle("hidden", !on);
     if (on) renderLeaks();
   }
@@ -313,7 +313,7 @@
       return;
     }
     if (!VALID_KEYS.has(key)) {
-      err.textContent = "Invalid key. Check your purchase email.";
+      err.textContent = "License activation is not available yet. Check back soon.";
       err.classList.remove("hidden");
       return;
     }
