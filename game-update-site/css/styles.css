@@ -572,3 +572,36 @@ main{max-width:none;margin:0 292px 0 24px;padding:28px 22px 60px}
  .site-footer{margin-left:0}
 }
 @media(max-width:480px){.right-sidebar{grid-template-columns:1fr}.side-nav{grid-row:auto}.sidebar-friends{padding-top:4px}}
+
+
+/* Header search and compact right sidebar */
+.global-search{display:flex;align-items:center;gap:9px;width:min(360px,38vw);margin-left:auto;padding:9px 13px;border:1px solid var(--border);border-radius:11px;background:#121722;color:#8e9bb1}
+.global-search>span{font-size:21px;line-height:1}
+.global-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px}
+.global-search input::placeholder{color:#778196}
+.top-actions{margin-left:0}
+.sidebar-toggle-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sidebar-toggle-row button{width:31px;height:31px;border:1px solid #303b52;border-radius:8px;background:#1b2435;color:#dce5ff;font-size:19px;cursor:pointer}
+.nav-btn .nav-icon{width:22px;flex:0 0 22px;text-align:center;font-size:17px}
+.nav-btn .nav-text{white-space:nowrap}
+.right-sidebar.is-collapsed{width:78px;padding:14px 10px}
+.right-sidebar.is-collapsed .community-counter,
+.right-sidebar.is-collapsed .sidebar-friends,
+.right-sidebar.is-collapsed .sidebar-label,
+.right-sidebar.is-collapsed .nav-text,
+.right-sidebar.is-collapsed .nav-btn small,
+.right-sidebar.is-collapsed .friend-nav-count{display:none!important}
+.right-sidebar.is-collapsed .sidebar-toggle-row{justify-content:center}
+.right-sidebar.is-collapsed .sidebar-toggle-row button{transform:rotate(180deg)}
+.right-sidebar.is-collapsed .side-nav .nav-btn{justify-content:center;padding:11px 5px}
+.right-sidebar.is-collapsed .nav-btn .nav-icon{font-size:20px}
+body.sidebar-is-collapsed .topbar{padding-right:100px}
+body.sidebar-is-collapsed main{margin-right:100px}
+@media(max-width:760px){
+ .global-search{order:3;width:100%;max-width:none;margin:4px 0 0}
+ .topbar{padding-right:16px}
+ .sidebar-toggle-row{display:none}
+ .right-sidebar.is-collapsed{width:auto;padding:14px}
+ body.sidebar-is-collapsed .topbar{padding-right:16px}
+ body.sidebar-is-collapsed main{margin:0}
+}
