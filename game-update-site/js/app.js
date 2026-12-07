@@ -23,6 +23,53 @@
     notify: false
   };
 
+  const APP_BUILD = "2026-12-07-3";
+  let updateAlertShown = false;
+  async function watchForSiteUpdates() {
+    try {
+      const response = await fetch("/api/version", { cache: "no-store" });
+      if (!response.ok) return;
+      const info = await response.json();
+      if (info.build && info.build !== APP_BUILD && !updateAlertShown) {
+        updateAlertShown = true;
+        showForcedUpdateAlert();
+      }
+    } catch (error) {
+      console.debug("Update check unavailable", error);
+    }
+  }
+  function showForcedUpdateAlert() {
+    const overlay = document.createElement("div");
+    overlay.id = "forcedUpdateAlert";
+    overlay.innerHTML = '<div class="forced-update-card" role="alertdialog" aria-modal="true" aria-labelledby="forcedUpdateTitle"><div class="forced-update-pulse">⚡ IMPORTANT GAME PULSE UPDATE</div><h2 id="forcedUpdateTitle">A new version is ready!</h2><p>Game Pulse will refresh automatically in a few seconds. Save anything you are doing.</p><button id="forcedUpdateNow" type="button">Refresh Game Pulse now</button><small>Automatic refresh in 10 seconds</small></div>';
+    document.body.appendChild(overlay);
+    let audio;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audio = new AudioContextClass();
+        if (audio.state === "running") {
+          let count = 0;
+          const beep = () => {
+            if (count++ >= 5 || !document.getElementById("forcedUpdateAlert")) return;
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+            oscillator.frequency.value = 880;
+            gain.gain.value = 0.12;
+            oscillator.connect(gain); gain.connect(audio.destination);
+            oscillator.start(); oscillator.stop(audio.currentTime + 0.18);
+            setTimeout(beep, 450);
+          };
+          beep();
+        }
+      }
+    } catch (_) {}
+    document.getElementById("forcedUpdateNow").addEventListener("click", () => location.reload());
+    setTimeout(() => location.reload(), 10000);
+  }
+  setInterval(watchForSiteUpdates, 15000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) watchForSiteUpdates(); });
+
   let state = loadState();
   let timer = null;
   let checking = false;
