@@ -401,3 +401,41 @@ main {
 .plan-note { margin-top:18px; color:var(--muted); font-size:12px; }
 .checkout-notice { margin-top:18px; color:var(--muted); font-size:12px; text-align:center; }
 @media(max-width:700px) { .pricing-grid { grid-template-columns:1fr; } }
+
+
+/* Gaming Pulse pricing refresh */
+main { max-width: 1120px; }
+.pricing-view { padding-bottom: 28px; }
+.pricing-hero { text-align:center; padding:34px 16px 30px; margin:0 auto 28px; max-width:760px; }
+.eyebrow { color:#70a5ff; font-size:10px; font-weight:900; letter-spacing:2px; }
+.pricing-hero h1 { font-size:clamp(30px,5vw,48px); line-height:1.08; letter-spacing:-1.6px; margin:13px 0; }
+.pricing-hero h1 span { color:#78a9ff; }
+.pricing-hero>p { max-width:570px; margin:0 auto; color:var(--muted); font-size:15px; }
+.pricing-perks { display:flex; justify-content:center; flex-wrap:wrap; gap:18px; margin-top:20px; color:#b8c5d9; font-size:12px; }
+.pricing-perks span:first-letter { color:var(--green); }
+.pricing-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:0 0 16px; }
+.pricing-heading h2 { font-size:23px; margin-top:4px; }
+.pricing-heading>p { color:var(--muted); font-size:12px; }
+.feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.feature-card { min-width:0; display:flex; flex-direction:column; background:linear-gradient(145deg,#171d29,#11151d); border:1px solid #293246; border-radius:15px; padding:17px; transition:transform .18s,border-color .18s,box-shadow .18s; }
+.feature-card:hover { transform:translateY(-3px); border-color:#5278b5; box-shadow:0 10px 30px rgba(0,0,0,.2); }
+.feature-icon { width:36px; height:36px; display:grid; place-items:center; background:#202c42; border-radius:10px; font-size:18px; margin-bottom:12px; }
+.feature-card h3 { font-size:15px; margin-bottom:6px; }
+.feature-card>p { color:var(--muted); font-size:12px; line-height:1.55; min-height:38px; }
+.feature-bottom { display:flex; align-items:center; justify-content:space-between; gap:8px; border-top:1px solid var(--border); padding-top:13px; margin-top:16px; }
+.feature-bottom strong { font-size:20px; color:#e8f0ff; white-space:nowrap; }
+.feature-bottom strong span { color:var(--muted); font-size:11px; font-weight:500; }
+.feature-cta { font-size:10px; padding:7px 9px; background:#202b3e; color:#a9bddc; cursor:not-allowed; }
+.premium-banner { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:22px; padding:25px; border:1px solid #8b6a25; border-radius:18px; background:radial-gradient(ellipse at 10% 0%,rgba(245,158,11,.16),transparent 55%),linear-gradient(120deg,#211b12,#171820 65%); }
+.premium-label { color:#fbbf24; font-size:10px; font-weight:900; letter-spacing:1.7px; }
+.premium-copy h2 { font-size:25px; margin:7px 0; }
+.premium-copy h2 span { color:#fbbf24; }
+.premium-copy>p { color:#b9b5a9; max-width:590px; font-size:13px; }
+.premium-includes { display:flex; flex-wrap:wrap; gap:13px; margin-top:14px; color:#e8d8b4; font-size:11px; }
+.premium-price { min-width:185px; text-align:center; }
+.premium-price strong { display:block; font-size:42px; color:#fbbf24; line-height:1.1; }
+.premium-price>span { display:block; color:var(--muted); font-size:12px; margin:4px 0 13px; }
+.premium-cta { width:100%; background:linear-gradient(135deg,#fbbf24,#d97706); color:#17120a; cursor:not-allowed; }
+.checkout-notice { max-width:720px; margin:16px auto 0; text-align:center; color:var(--muted); font-size:11px; line-height:1.5; }
+@media(max-width:850px) { .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:560px) { .feature-grid { grid-template-columns:1fr; } .pricing-heading { align-items:start; flex-direction:column; } .premium-banner { flex-direction:column; align-items:stretch; } .premium-price { width:100%; } .pricing-perks { gap:8px 14px; } }
