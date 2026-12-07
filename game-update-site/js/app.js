@@ -141,6 +141,7 @@
       .join("");
   }
 
+  let updateSearchTerm = "";
   function renderFeed() {
     const elChecked = $("#lastChecked");
     if (elChecked) elChecked.textContent = formatRelative(state.lastChecked);
@@ -148,12 +149,15 @@
     const filter = state.filter || "all";
     let items = state.recent || [];
     if (filter !== "all") items = items.filter((i) => i.game === filter);
+    if (updateSearchTerm) items = items.filter((i) => (i.title + " " + gameLabel(i.game)).toLowerCase().includes(updateSearchTerm));
 
     const el = $("#feed");
     if (!el) return;
 
     if (!items.length) {
-      el.innerHTML = `<div class="empty">No updates yet. Click <strong>Check now</strong> to fetch the latest.</div>`;
+      el.innerHTML = updateSearchTerm
+        ? '<div class="empty">No game updates matched your search.</div>'
+        : `<div class="empty">No updates yet. Click <strong>Check now</strong> to fetch the latest.</div>`;
       return;
     }
 
@@ -171,7 +175,31 @@
       .join("");
   }
 
-  $$(".chip").forEach((chip) => {
+  const globalSearch = $("#globalSearch");
+  if (globalSearch) globalSearch.addEventListener("input", () => {
+    updateSearchTerm = globalSearch.value.trim().toLowerCase();
+    renderFeed();
+    if (updateSearchTerm) showView("home");
+  });
+
+  const sidebar = $("#rightSidebar");
+  const sidebarToggle = $("#sidebarToggle");
+  if (sidebar && sidebarToggle) {
+    const savedCollapsed = localStorage.getItem("gamepulse_sidebar_collapsed") === "true";
+    sidebar.classList.toggle("is-collapsed", savedCollapsed);
+    document.body.classList.toggle("sidebar-is-collapsed", savedCollapsed);
+    sidebarToggle.setAttribute("aria-expanded", String(!savedCollapsed));
+    sidebarToggle.title = savedCollapsed ? "Expand sidebar" : "Collapse sidebar";
+    sidebarToggle.addEventListener("click", () => {
+      const collapsed = sidebar.classList.toggle("is-collapsed");
+      document.body.classList.toggle("sidebar-is-collapsed", collapsed);
+      localStorage.setItem("gamepulse_sidebar_collapsed", String(collapsed));
+      sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+      sidebarToggle.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+    });
+  }
+
+  $(".chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       $$(".chip").forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
