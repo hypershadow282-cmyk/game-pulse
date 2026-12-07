@@ -300,9 +300,7 @@
   });
 
   $("#buyBtn").addEventListener("click", () => {
-    window.open("https://gumroad.com/l/placeholder-game-leaks-2-99?wanted=true", "_blank");
-    showView("leaks");
-    setTimeout(() => $("#licenseKey")?.focus(), 200);
+    alert("Online checkout is not connected yet. No payment has been taken.");
   });
 
   function tryUnlock() {
