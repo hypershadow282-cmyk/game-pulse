@@ -645,3 +645,20 @@ body.sidebar-is-collapsed main{margin-right:100px}
 .sidebar-voice-join{width:100%;display:flex;align-items:center;gap:10px;margin-top:15px;padding:11px;border:1px solid #315b63;border-radius:11px;background:linear-gradient(110deg,#12333a,#17243a);color:#e8ffff;text-align:left;cursor:pointer}
 .sidebar-voice-join>span:first-child{font-size:20px}.sidebar-voice-join>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:2px}.sidebar-voice-join strong{font-size:12px}.sidebar-voice-join small{font-size:10px;color:#9dc5c9}.sidebar-voice-join .voice-arrow{font-size:18px;color:#7ce4d1}.sidebar-voice-join:hover{border-color:#70e6d0;filter:brightness(1.12)}
 .right-sidebar.is-collapsed .sidebar-voice-join{justify-content:center;padding:10px 4px}.right-sidebar.is-collapsed .sidebar-voice-join>span:nth-child(2),.right-sidebar.is-collapsed .sidebar-voice-join .voice-arrow{display:none}
+
+
+/* Gaming profiles */
+.profile-view{max-width:1120px}.profile-hero{margin:10px 0 24px}.profile-hero h1{font-size:clamp(30px,3vw,40px);margin:7px 0}.profile-hero p{color:var(--muted);font-size:14px}
+.profile-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px;align-items:start}
+.profile-editor,.player-card{padding:22px;background:linear-gradient(145deg,#151e2d,#101722);border:1px solid #2a3852;border-radius:16px}
+.profile-editor h2{font-size:19px;margin-bottom:18px}.profile-editor>label{display:block;margin:13px 0 6px;color:#b9c5d9;font-size:12px;font-weight:700}
+.profile-editor>input,.profile-editor>select,.profile-editor>textarea{width:100%;padding:11px 12px;border:1px solid #34435e;border-radius:9px;background:#0b1220;color:var(--text);font:inherit;font-size:13px;outline:none}
+.profile-editor>input:focus,.profile-editor>select:focus,.profile-editor>textarea:focus{border-color:#7194ff}.profile-editor>textarea{resize:vertical}
+.profile-games{display:flex;flex-wrap:wrap;gap:10px 15px;margin:17px 0;padding:13px;border:1px solid #2b3850;border-radius:10px}.profile-games legend{padding:0 6px;color:#b9c5d9;font-size:12px;font-weight:700}.profile-games label{display:flex;align-items:center;gap:6px;color:#dce4f2;font-size:12px}
+.profile-editor>.btn{width:100%;padding:11px}.profile-save-message{min-height:18px;margin-top:9px;color:#6ee7b7;font-size:12px}
+.player-card{text-align:center;position:sticky;top:90px;overflow:hidden;background:radial-gradient(ellipse at top,#273b69 0%,#151e2d 48%,#101722 100%)}
+.profile-preview-avatar{display:grid;place-items:center;width:88px;height:88px;margin:20px auto 12px;border:2px solid #829bff;border-radius:25px;background:linear-gradient(135deg,#394e91,#242d56);font-size:43px;box-shadow:0 10px 35px #111a}
+.player-card h2{font-size:22px;overflow-wrap:anywhere}.profile-handle{color:#9baac5;font-size:12px;margin-top:2px}.profile-preview-bio{min-height:38px;max-width:340px;margin:15px auto;color:#c3ccdc;font-size:13px;overflow-wrap:anywhere}
+.profile-card-divider{height:1px;background:#34415a;margin:18px 0}.player-card>strong{font-size:10px;letter-spacing:1px;color:#9eacc4}.profile-game-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0 22px}
+.profile-game-tags span{padding:6px 10px;border:1px solid #3b4d70;border-radius:20px;background:#1c2b47;color:#dce8ff;font-size:11px}.profile-local-note{display:block;color:#8997ae;font-size:10px;line-height:1.5}
+.profile-disclaimer{margin-top:14px;color:var(--muted);font-size:11px;line-height:1.5}@media(max-width:760px){.profile-layout{grid-template-columns:1fr}.player-card{position:static}}
