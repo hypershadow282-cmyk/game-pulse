@@ -20,6 +20,7 @@
       </div>
     </div>
 
+    <div class="global-search"><span aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Search game updates..." aria-label="Search game updates"></div>
     <div class="top-actions">
       <span id="proBadge" class="pro-badge hidden">PRO</span>
       <button id="notifyBtn" class="btn ghost" title="Enable browser notifications">🔔 Notify</button>
@@ -27,7 +28,8 @@
     </div>
   </header>
 
-  <aside class="right-sidebar" aria-label="Gaming community sidebar">
+  <aside class="right-sidebar" id="rightSidebar" aria-label="Gaming community sidebar">
+    <div class="sidebar-toggle-row"><span class="sidebar-label">MENU</span><button id="sidebarToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">⇥</button></div>
     <div class="community-counter">
       <span class="community-live-dot"></span>
       <strong>100M+</strong>
@@ -36,13 +38,13 @@
     </div>
     <nav class="side-nav" aria-label="Main navigation">
       <span class="sidebar-label">MENU</span>
-      <button class="nav-btn active" data-view="home"><span>⌂</span> Overview</button>
-      <button class="nav-btn" data-view="home"><span>◈</span> Game Updates</button>
-      <button class="nav-btn" data-view="voice"><span>◉</span> Voice Rooms <small>FREE</small></button>
-      <button class="nav-btn" data-view="friends"><span>♟</span> Friends <span class="friend-nav-count" id="friendNavCount">3</span></button>
-      <button class="nav-btn" data-view="leaks">Leaks <span class="lock" id="navLock">🔒</span></button>
-      <button class="nav-btn" data-view="pricing"><span>✦</span> Premium</button>
-      <button class="nav-btn" data-view="settings"><span>⚙</span> Settings</button>
+      <button class="nav-btn active" data-view="home"><span class="nav-icon">⌂</span><span class="nav-text">Overview</span></button>
+      <button class="nav-btn" data-view="home"><span class="nav-icon">◈</span><span class="nav-text">Game Updates</span></button>
+      <button class="nav-btn" data-view="voice"><span class="nav-icon">◉</span><span class="nav-text">Voice Rooms</span> <small>FREE</small></button>
+      <button class="nav-btn" data-view="friends"><span class="nav-icon">♟</span><span class="nav-text">Friends</span> <span class="friend-nav-count" id="friendNavCount">3</span></button>
+      <button class="nav-btn" data-view="leaks"><span class="nav-icon">⌁</span><span class="nav-text">Leaks</span> <span class="lock" id="navLock">🔒</span></button>
+      <button class="nav-btn" data-view="pricing"><span class="nav-icon">✦</span><span class="nav-text">Premium</span></button>
+      <button class="nav-btn" data-view="settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></button>
     </nav>
     <div class="sidebar-friends">
       <div class="sidebar-friends-heading"><span class="sidebar-label">FRIENDS</span><button id="sidebarSeeAll" type="button">See all</button></div>
