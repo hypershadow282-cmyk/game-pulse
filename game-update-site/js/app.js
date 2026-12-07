@@ -351,6 +351,15 @@
   } catch (_) { friends = []; }
   const saveFriends = () => localStorage.setItem(FRIENDS_KEY, JSON.stringify(friends));
   const friendEscape = (s) => escapeHtml(String(s));
+  function renderSidebarFriends() {
+    const box = $("#sidebarFriendList");
+    if (!box) return;
+    const onlineFriends = friends.filter(f => f.online);
+    const shown = (onlineFriends.length ? onlineFriends : friends).slice(0, 5);
+    box.innerHTML = shown.length ? shown.map(f =>
+      '<button type="button" class="sidebar-friend '+(f.online?'online':'')+'" data-sidebar-friend="'+friendEscape(f.id)+'"><span class="sidebar-friend-avatar">'+friendEscape(f.name.slice(0,1).toUpperCase())+'</span><span class="sidebar-friend-meta"><strong>'+friendEscape(f.name)+'</strong><small>'+(f.online?'Online':'Offline')+'</small></span></button>'
+    ).join("") : '<div class="sidebar-empty">No friends yet. Add some in Friends!</div>';
+  }
   function renderFriends() {
     const list = $("#friendList");
     if (!list) return;
@@ -359,6 +368,7 @@
     $("#onlineCount").textContent = online;
     $("#friendNavCount").textContent = friends.length;
     $("#requestCount").textContent = "0";
+    renderSidebarFriends();
     let shown = friends.filter(f => f.name.toLowerCase().includes(q));
     if (friendFilter === "online") shown = shown.filter(f => f.online);
     if (friendFilter === "requests") shown = [];
@@ -369,6 +379,20 @@
     list.innerHTML = shown.map(f => '<article class="friend-card '+(f.online?'online':'')+'"><div class="friend-avatar">'+friendEscape(f.name.slice(0,1).toUpperCase())+'</div><div class="friend-info"><strong>'+friendEscape(f.name)+'</strong><small>'+(f.online?'● Online · ':'○ Offline · ')+friendEscape(f.activity)+'</small></div><div class="friend-actions"><button data-chat-friend="'+friendEscape(f.id)+'">Message</button><button data-remove-friend="'+friendEscape(f.id)+'" title="Remove friend">Remove</button></div></article>').join("");
   }
   $("#friendSearch").addEventListener("input", renderFriends);
+  $("#sidebarSeeAll").addEventListener("click", () => showView("friends"));
+  $("#sidebarFriendList").addEventListener("click", e => {
+    const button = e.target.closest("[data-sidebar-friend]");
+    if (!button) return;
+    activeFriendId = button.dataset.sidebarFriend;
+    const friend = friends.find(f => f.id === activeFriendId);
+    if (!friend) return;
+    $("#chatFriendName").textContent = friend.name;
+    $("#friendChatPanel").classList.remove("hidden");
+    showView("friends");
+    renderFriendMessages();
+    $("#friendChatPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+
   $(".friend-filter").forEach(b => b.addEventListener("click", () => {
     $(".friend-filter").forEach(x => x.classList.toggle("active", x === b));
     friendFilter = b.dataset.friendFilter; renderFriends();
