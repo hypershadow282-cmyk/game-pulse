@@ -1,7 +1,7 @@
 import json
 from http.server import BaseHTTPRequestHandler
 
-BUILD = "2026-12-07-4"
+BUILD = "2026-12-07-5"
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
