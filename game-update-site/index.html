@@ -47,8 +47,9 @@
       <button class="nav-btn" data-view="settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></button>
     </nav>
     <div class="sidebar-friends">
-      <div class="sidebar-friends-heading"><span class="sidebar-label">FRIENDS</span><button id="sidebarSeeAll" type="button">See all</button></div>
+      <div class="sidebar-friends-heading"><span class="sidebar-label">FRIENDS CHAT</span><button id="sidebarSeeAll" type="button">See all</button></div>
       <div id="sidebarFriendList" class="sidebar-friend-list"></div>
+      <button id="sidebarJoinVoice" class="sidebar-voice-join" type="button"><span>🎙️</span><span><strong>Join voice chat</strong><small>Open voice rooms</small></span><span class="voice-arrow">→</span></button>
     </div>
   </aside>
 
@@ -107,7 +108,7 @@
       <div class="friends-tabs"><button class="friend-filter active" data-friend-filter="all">All friends</button><button class="friend-filter" data-friend-filter="online">Online</button><button class="friend-filter" data-friend-filter="requests">Requests <span id="requestCount">0</span></button></div>
       <div id="friendList" class="friend-list"></div>
       <div class="friend-chat-panel hidden" id="friendChatPanel"><div class="friend-chat-head"><div><strong id="chatFriendName">Friend</strong><small>Private chat preview</small></div><button id="closeFriendChat" class="btn ghost">✕</button></div><div id="friendMessages" class="friend-messages"><p class="friend-chat-empty">Your private conversation starts here.</p></div><form id="friendMessageForm" class="friend-message-form"><input id="friendMessageInput" maxlength="500" placeholder="Message your friend..." required><button class="btn primary" type="submit">Send</button></form></div>
-      <p class="friends-note">This is a local preview: friends and messages are saved in this browser only. Real accounts, friend requests across devices, presence, and live chat need a backend.</p>
+      <p class="friends-note">Preview only: friends and messages are saved in this browser. Real accounts and cross-device chat need a secure backend.</p>
     </section>
 
     <!-- LEAKS (paid) -->
