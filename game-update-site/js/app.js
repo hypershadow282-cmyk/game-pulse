@@ -23,7 +23,7 @@
     notify: false
   };
 
-  const APP_BUILD = "2026-12-07-4";
+  const APP_BUILD = "2026-12-07-5";
   let updateAlertShown = false;
   async function watchForSiteUpdates() {
     try {
@@ -521,6 +521,49 @@
   });
   saveFriends();
   renderFriends();
+
+
+  // Gaming profile: editable local preview until secure accounts are connected.
+  const PROFILE_KEY = "gamepulse_profile_v1";
+  const defaultProfile = {username:"PlayerOne",displayName:"Your Player Name",avatar:"🎮",bio:"Your bio will appear here.",games:[]};
+  let profile = {...defaultProfile};
+  try { profile = {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}")}; } catch (_) {}
+  const profileForm = $("#profileForm");
+  const profileFields = {username:$("#profileUsername"),displayName:$("#profileDisplayName"),avatar:$("#profileAvatar"),bio:$("#profileBio")};
+  function selectedProfileGames(){return $('input[name="profileGame"]:checked').map(input=>input.value);}
+  function renderProfilePreview(){
+    if(!profileForm)return;
+    const username=profileFields.username.value.trim()||"yourusername";
+    const displayName=profileFields.displayName.value.trim()||username;
+    $("#profilePreviewAvatar").textContent=profileFields.avatar.value;
+    $("#profilePreviewName").textContent=displayName;
+    $("#profilePreviewHandle").textContent="@"+username.replace(/^@/,"");
+    $("#profilePreviewBio").textContent=profileFields.bio.value.trim()||"Your bio will appear here.";
+    const games=selectedProfileGames();
+    $("#profilePreviewGames").innerHTML=games.length?games.map(game=>"<span>"+escapeHtml(game)+"</span>").join(""):"<span>Choose your games</span>";
+  }
+  if(profileForm){
+    profileFields.username.value=profile.username||"";
+    profileFields.displayName.value=profile.displayName||"";
+    profileFields.avatar.value=profile.avatar||"🎮";
+    profileFields.bio.value=profile.bio||"";
+    $('input[name="profileGame"]').forEach(input=>{input.checked=(profile.games||[]).includes(input.value);});
+    Object.values(profileFields).forEach(input=>input.addEventListener("input",renderProfilePreview));
+    profileFields.avatar.addEventListener("change",renderProfilePreview);
+    $('input[name="profileGame"]').forEach(input=>input.addEventListener("change",renderProfilePreview));
+    profileForm.addEventListener("submit",event=>{
+      event.preventDefault();
+      const username=profileFields.username.value.trim().replace(/^@/,"");
+      if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){
+        $("#profileSaveMessage").textContent="Use 3–20 letters, numbers, or underscores for your username.";return;
+      }
+      profile={username,displayName:profileFields.displayName.value.trim().slice(0,30)||username,avatar:profileFields.avatar.value,bio:profileFields.bio.value.trim().slice(0,160),games:selectedProfileGames()};
+      try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));$("#profileSaveMessage").textContent="Profile saved on this device!";}
+      catch(_){$("#profileSaveMessage").textContent="Could not save this profile in your browser.";}
+      renderProfilePreview();
+    });
+    renderProfilePreview();
+  }
 
   // Init
   bindSettings();
