@@ -23,7 +23,7 @@
     notify: false
   };
 
-  const APP_BUILD = "2026-12-07-3";
+  const APP_BUILD = "2026-12-07-4";
   let updateAlertShown = false;
   async function watchForSiteUpdates() {
     try {
