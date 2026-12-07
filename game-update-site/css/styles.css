@@ -493,3 +493,39 @@ main{max-width:none;margin:0 0 0 244px;padding:42px clamp(22px,4vw,64px) 70px}
 .pricing-view{max-width:1120px}
 .site-footer{margin-left:244px}
 @media(max-width:760px){.topbar{position:relative;width:100%;height:auto;inset:auto;gap:12px;padding:14px}.brand{padding-bottom:10px}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.nav-btn{font-size:11px;padding:9px}.top-actions{margin:0;flex-direction:row}.top-actions .btn{width:auto;flex:1}main{margin:0;padding:24px 16px 48px}.site-footer{margin-left:0}.dashboard-stats{grid-template-columns:1fr}.game-tiles{grid-template-columns:1fr}.game-tile{min-height:110px}.voice-room-card{align-items:flex-start;flex-direction:column}.voice-room-card .btn{margin-left:0;width:100%}}
+
+
+/* Xbox-inspired friends area */
+.friends-view{max-width:1120px}
+.friends-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:10px 0 24px}
+.friends-hero h1{font-size:clamp(30px,3vw,40px);margin:7px 0}
+.friends-hero p{color:var(--muted);font-size:14px}
+.friends-online-total{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #245344;background:#10251f;border-radius:12px;color:#70e6b5}
+.friends-online-total strong{font-size:25px}.friends-online-total span{font-size:12px}
+.friends-toolbar{display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.friends-toolbar input,.friend-message-form input{min-width:0;background:#0d1421;border:1px solid #293650;border-radius:9px;padding:11px 13px;color:var(--text);outline:none}
+.friends-toolbar>input{flex:1;min-width:180px}
+.add-friend-form{display:flex;gap:8px}.add-friend-form input{width:190px}
+.friends-tabs{display:flex;gap:8px;border-bottom:1px solid var(--border);margin-bottom:15px}
+.friend-filter{background:transparent;border:0;color:var(--muted);padding:10px 13px;cursor:pointer;border-bottom:2px solid transparent;font-weight:650}
+.friend-filter.active{color:#fff;border-color:#8d7bff}
+.friend-filter span{font-size:10px;background:#28334b;padding:2px 6px;border-radius:20px}
+.friend-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.friend-card{display:flex;align-items:center;gap:12px;padding:13px;background:linear-gradient(120deg,#141f31,#101725);border:1px solid #25324a;border-radius:13px;min-width:0}
+.friend-avatar{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#635bdb,#279db9);font-weight:800;font-size:17px;position:relative}
+.friend-avatar:after{content:"";position:absolute;width:10px;height:10px;right:-2px;bottom:-2px;border-radius:50%;border:2px solid #121a29;background:#697386}
+.friend-card.online .friend-avatar:after{background:#35d68b}
+.friend-info{min-width:0;flex:1}.friend-info strong,.friend-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.friend-info strong{font-size:13px}.friend-info small{font-size:11px;color:var(--muted);margin-top:3px}
+.friend-actions{display:flex;gap:6px}.friend-actions button{background:#202b40;border:1px solid #2d3b55;color:#dce7ff;border-radius:8px;padding:7px 9px;cursor:pointer;font-size:11px}
+.friend-actions button:hover{border-color:#8d7bff}
+.friend-empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--muted);background:#111827;border:1px dashed #2b3850;border-radius:12px}
+.friend-chat-panel{margin-top:18px;border:1px solid #35415c;border-radius:14px;background:#101827;overflow:hidden}
+.friend-chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid var(--border)}
+.friend-chat-head strong,.friend-chat-head small{display:block}.friend-chat-head small{color:var(--muted);font-size:11px}
+.friend-messages{min-height:120px;max-height:240px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.friend-chat-empty{color:var(--muted);font-size:12px}
+.friend-message{align-self:flex-end;max-width:80%;padding:8px 11px;background:#30316b;border-radius:12px 12px 3px 12px;font-size:12px;overflow-wrap:anywhere}
+.friend-message-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}.friend-message-form input{flex:1}
+.friends-note{margin-top:15px;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:680px){.friend-list{grid-template-columns:1fr}.friends-hero{align-items:flex-start}.friends-toolbar,.add-friend-form{width:100%}.add-friend-form input{flex:1;width:0}.friend-card{flex-wrap:wrap}.friend-actions{margin-left:auto}}
