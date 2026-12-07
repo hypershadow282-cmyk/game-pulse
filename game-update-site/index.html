@@ -23,6 +23,7 @@
       <button class="nav-btn active" data-view="home"><span>⌂</span> Overview</button>
       <button class="nav-btn" data-view="home"><span>◈</span> Game Updates</button>
       <button class="nav-btn" data-view="voice"><span>◉</span> Voice Rooms <small>FREE</small></button>
+      <button class="nav-btn" data-view="friends"><span>♟</span> Friends <span class="friend-nav-count" id="friendNavCount">3</span></button>
       <button class="nav-btn" data-view="leaks">
         Leaks <span class="lock" id="navLock">🔒</span>
       </button>
@@ -76,6 +77,22 @@
     <section id="view-voice" class="view">
       <div class="voice-hero"><span class="eyebrow">COMMUNITY • FREE FOR EVERYONE</span><h1>Hang out in voice.</h1><p>Voice chat will be free for every Gaming Pulse member. Premium is not required.</p></div>
       <div class="voice-room-card"><div class="voice-room-icon">🎙️</div><div><h2>Gaming Pulse Voice Rooms</h2><p>Public and friends-only rooms are being prepared. Real voice connections still need to be connected before people can join.</p><span class="free-pill">FREE — NO PREMIUM REQUIRED</span></div><button class="btn secondary" disabled>Rooms coming soon</button></div>
+    </section>
+
+    <!-- FRIENDS -->
+    <section id="view-friends" class="view friends-view">
+      <div class="friends-hero">
+        <div><span class="eyebrow">YOUR GAMING CREW</span><h1>Friends</h1><p>See who's around and keep your squad together.</p></div>
+        <div class="friends-online-total"><strong id="onlineCount">2</strong><span>online now</span></div>
+      </div>
+      <div class="friends-toolbar">
+        <input id="friendSearch" type="search" placeholder="Search friends..." aria-label="Search friends">
+        <form id="addFriendForm" class="add-friend-form"><input id="newFriendName" maxlength="24" placeholder="Enter a username" aria-label="Friend username" required><button class="btn primary" type="submit">＋ Add friend</button></form>
+      </div>
+      <div class="friends-tabs"><button class="friend-filter active" data-friend-filter="all">All friends</button><button class="friend-filter" data-friend-filter="online">Online</button><button class="friend-filter" data-friend-filter="requests">Requests <span id="requestCount">0</span></button></div>
+      <div id="friendList" class="friend-list"></div>
+      <div class="friend-chat-panel hidden" id="friendChatPanel"><div class="friend-chat-head"><div><strong id="chatFriendName">Friend</strong><small>Private chat preview</small></div><button id="closeFriendChat" class="btn ghost">✕</button></div><div id="friendMessages" class="friend-messages"><p class="friend-chat-empty">Your private conversation starts here.</p></div><form id="friendMessageForm" class="friend-message-form"><input id="friendMessageInput" maxlength="500" placeholder="Message your friend..." required><button class="btn primary" type="submit">Send</button></form></div>
+      <p class="friends-note">This is a local preview: friends and messages are saved in this browser only. Real accounts, friend requests across devices, presence, and live chat need a backend.</p>
     </section>
 
     <!-- LEAKS (paid) -->
