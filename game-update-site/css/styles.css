@@ -639,3 +639,9 @@ body.sidebar-is-collapsed main{margin-right:100px}
 .forced-update-card button{width:100%;padding:13px;border:0;border-radius:10px;background:#ff425e;color:white;font-weight:850;font-size:14px;cursor:pointer}
 .forced-update-card small{display:block;margin-top:13px;color:#aab3c4;font-size:11px}
 @keyframes updateAlertFlash{0%,100%{background:rgba(3,5,12,.94)}50%{background:rgba(65,8,22,.97)}}
+
+
+/* Friends chat + voice shortcut in the right sidebar */
+.sidebar-voice-join{width:100%;display:flex;align-items:center;gap:10px;margin-top:15px;padding:11px;border:1px solid #315b63;border-radius:11px;background:linear-gradient(110deg,#12333a,#17243a);color:#e8ffff;text-align:left;cursor:pointer}
+.sidebar-voice-join>span:first-child{font-size:20px}.sidebar-voice-join>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:2px}.sidebar-voice-join strong{font-size:12px}.sidebar-voice-join small{font-size:10px;color:#9dc5c9}.sidebar-voice-join .voice-arrow{font-size:18px;color:#7ce4d1}.sidebar-voice-join:hover{border-color:#70e6d0;filter:brightness(1.12)}
+.right-sidebar.is-collapsed .sidebar-voice-join{justify-content:center;padding:10px 4px}.right-sidebar.is-collapsed .sidebar-voice-join>span:nth-child(2),.right-sidebar.is-collapsed .sidebar-voice-join .voice-arrow{display:none}
