@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Pulse — Minecraft, Roblox & Fortnite Updates</title>
+  <meta name="description" content="Free official updates for Minecraft, Roblox, and Fortnite. Unlock leaks for $2.99." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎮</span>
+      <div>
+        <strong>Game Pulse</strong>
+        <span class="tagline">MC · Roblox · Fortnite</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="home">Updates</button>
+      <button class="nav-btn" data-view="leaks">
+        Leaks <span class="lock" id="navLock">🔒</span>
+      </button>
+      <button class="nav-btn" data-view="settings">Settings</button>
+    </nav>
+    <div class="top-actions">
+      <span id="proBadge" class="pro-badge hidden">PRO</span>
+      <button id="notifyBtn" class="btn ghost" title="Enable browser notifications">🔔 Notify</button>
+      <button id="checkBtn" class="btn primary">Check now</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME / OFFICIAL -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h1>Official game updates</h1>
+        <p>Live feed from Minecraft, Roblox, and Fortnite. Free forever.</p>
+        <p class="meta">Last checked: <strong id="lastChecked">—</strong></p>
+      </div>
+
+      <div class="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="minecraft">Minecraft</button>
+        <button class="chip" data-filter="roblox">Roblox</button>
+        <button class="chip" data-filter="fortnite">Fortnite</button>
+      </div>
+
+      <div id="feed" class="feed">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </section>
+
+    <!-- LEAKS (paid) -->
+    <section id="view-leaks" class="view">
+      <div id="leaksPaywall" class="paywall-card">
+        <div class="paywall-glow"></div>
+        <div class="paywall-icon">🔐</div>
+        <h2>Unlock Leaks</h2>
+        <p>Early rumors, datamines, and community leak digests for all three games.</p>
+        <ul>
+          <li>Datamine &amp; rumor roundups</li>
+          <li>Priority leak notifications</li>
+          <li>One-time unlock — no subscription</li>
+        </ul>
+        <div class="price-row">
+          <span class="price">$2.99</span>
+          <span class="once">one-time</span>
+        </div>
+        <button id="buyBtn" class="btn buy">Unlock for $2.99</button>
+        <p class="or">or enter license key</p>
+        <div class="key-row">
+          <input id="licenseKey" type="text" placeholder="XXXX-XXXX-XXXX" maxlength="24" />
+          <button id="unlockBtn" class="btn secondary">Unlock</button>
+        </div>
+        <p id="keyError" class="error hidden"></p>
+        <p class="hint">After payment you’ll get a key by email. Demo key: <code>LEAK-PRO-2026</code></p>
+      </div>
+
+      <div id="leaksContent" class="hidden">
+        <div class="hero">
+          <h1>Leaks &amp; rumors <span class="pro-badge">PRO</span></h1>
+          <p>Premium early intel. Treat as unverified until official.</p>
+        </div>
+        <div id="leaksFeed" class="feed"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view">
+      <div class="settings-card">
+        <h2>Watch games</h2>
+        <label class="switch-row"><input type="checkbox" id="en-minecraft" checked /> <span class="game minecraft">Minecraft</span></label>
+        <label class="switch-row"><input type="checkbox" id="en-roblox" checked /> <span class="game roblox">Roblox</span></label>
+        <label class="switch-row"><input type="checkbox" id="en-fortnite" checked /> <span class="game fortnite">Fortnite</span></label>
+
+        <h2>Check interval</h2>
+        <select id="interval">
+          <option value="15">Every 15 minutes</option>
+          <option value="30" selected>Every 30 minutes</option>
+          <option value="60">Every hour</option>
+          <option value="120">Every 2 hours</option>
+        </select>
+
+        <h2>Premium</h2>
+        <p id="premiumText">Leaks locked — $2.99 one-time</p>
+        <button id="resetPremium" class="btn danger hidden">Reset premium (dev)</button>
+
+        <h2>Desktop app</h2>
+        <p class="muted">Want an always-on-top overlay while you play? Use the companion desktop app in the <code>game-update-app</code> folder.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Game Pulse · Official updates free · Leaks $2.99</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
