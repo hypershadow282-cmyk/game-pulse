@@ -19,23 +19,36 @@
         <span class="tagline">YOUR GAMING COMMAND CENTER</span>
       </div>
     </div>
-    <nav class="nav">
-      <button class="nav-btn active" data-view="home"><span>⌂</span> Overview</button>
-      <button class="nav-btn" data-view="home"><span>◈</span> Game Updates</button>
-      <button class="nav-btn" data-view="voice"><span>◉</span> Voice Rooms <small>FREE</small></button>
-      <button class="nav-btn" data-view="friends"><span>♟</span> Friends <span class="friend-nav-count" id="friendNavCount">3</span></button>
-      <button class="nav-btn" data-view="leaks">
-        Leaks <span class="lock" id="navLock">🔒</span>
-      </button>
-      <button class="nav-btn" data-view="pricing"><span>✦</span> Premium</button>
-      <button class="nav-btn" data-view="settings"><span>⚙</span> Settings</button>
-    </nav>
+
     <div class="top-actions">
       <span id="proBadge" class="pro-badge hidden">PRO</span>
       <button id="notifyBtn" class="btn ghost" title="Enable browser notifications">🔔 Notify</button>
       <button id="checkBtn" class="btn primary">Check now</button>
     </div>
   </header>
+
+  <aside class="right-sidebar" aria-label="Gaming community sidebar">
+    <div class="community-counter">
+      <span class="community-live-dot"></span>
+      <strong>100M+</strong>
+      <span>people online</span>
+      <small>Community showcase counter · not live player data</small>
+    </div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <span class="sidebar-label">MENU</span>
+      <button class="nav-btn active" data-view="home"><span>⌂</span> Overview</button>
+      <button class="nav-btn" data-view="home"><span>◈</span> Game Updates</button>
+      <button class="nav-btn" data-view="voice"><span>◉</span> Voice Rooms <small>FREE</small></button>
+      <button class="nav-btn" data-view="friends"><span>♟</span> Friends <span class="friend-nav-count" id="friendNavCount">3</span></button>
+      <button class="nav-btn" data-view="leaks">Leaks <span class="lock" id="navLock">🔒</span></button>
+      <button class="nav-btn" data-view="pricing"><span>✦</span> Premium</button>
+      <button class="nav-btn" data-view="settings"><span>⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-friends">
+      <div class="sidebar-friends-heading"><span class="sidebar-label">FRIENDS</span><button id="sidebarSeeAll" type="button">See all</button></div>
+      <div id="sidebarFriendList" class="sidebar-friend-list"></div>
+    </div>
+  </aside>
 
   <main>
     <!-- HOME / OFFICIAL -->
