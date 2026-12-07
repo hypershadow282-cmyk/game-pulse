@@ -530,7 +530,7 @@
   try { profile = {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}")}; } catch (_) {}
   const profileForm = $("#profileForm");
   const profileFields = {username:$("#profileUsername"),displayName:$("#profileDisplayName"),avatar:$("#profileAvatar"),bio:$("#profileBio")};
-  function selectedProfileGames(){return $("input[name=\"profileGame\"]:checked").map(input=>input.value);}
+  function selectedProfileGames(){return $$("input[name=\"profileGame\"]:checked").map(input=>input.value);}
   function renderProfilePreview(){
     if(!profileForm)return;
     const username=profileFields.username.value.trim()||"yourusername";
@@ -547,10 +547,10 @@
     profileFields.displayName.value=profile.displayName||"";
     profileFields.avatar.value=profile.avatar||"🎮";
     profileFields.bio.value=profile.bio||"";
-    $("input[name=\"profileGame\"]").forEach(input=>{input.checked=(profile.games||[]).includes(input.value);});
+    $$("input[name=\"profileGame\"]").forEach(input=>{input.checked=(profile.games||[]).includes(input.value);});
     Object.values(profileFields).forEach(input=>input.addEventListener("input",renderProfilePreview));
     profileFields.avatar.addEventListener("change",renderProfilePreview);
-    $("input[name=\"profileGame\"]").forEach(input=>input.addEventListener("change",renderProfilePreview));
+    $$("input[name=\"profileGame\"]").forEach(input=>input.addEventListener("change",renderProfilePreview));
     profileForm.addEventListener("submit",event=>{
       event.preventDefault();
       const username=profileFields.username.value.trim().replace(/^@/,"");
