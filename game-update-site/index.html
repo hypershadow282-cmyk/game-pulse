@@ -42,6 +42,7 @@
       <button class="nav-btn" data-view="home"><span class="nav-icon">◈</span><span class="nav-text">Game Updates</span></button>
       <button class="nav-btn" data-view="voice"><span class="nav-icon">◉</span><span class="nav-text">Voice Rooms</span> <small>FREE</small></button>
       <button class="nav-btn" data-view="friends"><span class="nav-icon">♟</span><span class="nav-text">Friends</span> <span class="friend-nav-count" id="friendNavCount">3</span></button>
+      <button class="nav-btn" data-view="profile"><span class="nav-icon">◉</span><span class="nav-text">My Profile</span></button>
       <button class="nav-btn" data-view="leaks"><span class="nav-icon">⌁</span><span class="nav-text">Leaks</span> <span class="lock" id="navLock">🔒</span></button>
       <button class="nav-btn" data-view="pricing"><span class="nav-icon">✦</span><span class="nav-text">Premium</span></button>
       <button class="nav-btn" data-view="settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></button>
@@ -174,6 +175,25 @@
         <div class="premium-price"><strong>$4.99</strong><span>per month</span><button class="btn premium-cta" disabled>Premium — coming soon</button></div>
       </section>
       <p class="checkout-notice">The pricing is a preview. Secure checkout, subscriptions, and account-based access have not been connected yet, so purchases are not available.</p>
+    </section>
+
+    <!-- GAMING PROFILE -->
+    <section id="view-profile" class="view profile-view">
+      <div class="profile-hero"><span class="eyebrow">YOUR PLAYER IDENTITY</span><h1>Your gaming profile</h1><p>Build your player card and show everyone what you play.</p></div>
+      <div class="profile-layout">
+        <form id="profileForm" class="profile-editor">
+          <h2>Edit profile</h2>
+          <label for="profileUsername">Username</label><input id="profileUsername" maxlength="20" minlength="3" autocomplete="nickname" placeholder="YourPlayerName" required>
+          <label for="profileDisplayName">Display name</label><input id="profileDisplayName" maxlength="30" placeholder="How friends see you">
+          <label for="profileAvatar">Choose your avatar</label>
+          <select id="profileAvatar"><option value="🎮">🎮 Game controller</option><option value="👾">👾 Alien</option><option value="🐉">🐉 Dragon</option><option value="⚡">⚡ Lightning</option><option value="🦊">🦊 Fox</option><option value="🤖">🤖 Robot</option><option value="🐺">🐺 Wolf</option><option value="👑">👑 Crown</option></select>
+          <label for="profileBio">About me</label><textarea id="profileBio" maxlength="160" rows="4" placeholder="Tell other players a little about yourself..."></textarea>
+          <fieldset class="profile-games"><legend>Favorite games</legend><label><input type="checkbox" name="profileGame" value="Minecraft"> Minecraft</label><label><input type="checkbox" name="profileGame" value="Roblox"> Roblox</label><label><input type="checkbox" name="profileGame" value="Fortnite"> Fortnite</label><label><input type="checkbox" name="profileGame" value="Other"> Other games</label></fieldset>
+          <button class="btn primary" type="submit">Save profile</button><p id="profileSaveMessage" class="profile-save-message" role="status"></p>
+        </form>
+        <article class="player-card"><span class="eyebrow">PLAYER CARD PREVIEW</span><div id="profilePreviewAvatar" class="profile-preview-avatar">🎮</div><h2 id="profilePreviewName">Your Player Name</h2><p id="profilePreviewHandle" class="profile-handle">@yourusername</p><p id="profilePreviewBio" class="profile-preview-bio">Your bio will appear here.</p><div class="profile-card-divider"></div><strong>FAVORITE GAMES</strong><div id="profilePreviewGames" class="profile-game-tags"><span>Choose your games</span></div><small class="profile-local-note">Saved on this device · account syncing is not connected yet</small></article>
+      </div>
+      <p class="profile-disclaimer">Profile preview: this version saves to this browser only. Secure accounts and shared public profiles still need to be connected.</p>
     </section>
 
     <!-- SETTINGS -->
